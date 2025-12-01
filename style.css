@@ -1,0 +1,217 @@
+/* =================== IMPORTS Y VARIABLES =================== */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;600;800&display=swap");
+
+:root {
+    --cyan: #00ffe7;
+    --purple: #8800ff;
+    --pink: #ff00c8;
+    --yellow: #fff500;
+    --blue: #009dff;
+}
+
+/* =================== RESET =================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =================== FONDO GALAXIA =================== */
+body {
+    font-family: "Poppins", sans-serif;
+    background: radial-gradient(circle at top, #04000a, #000);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* galaxia (estrellas) */
+body::after {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+    opacity: .22;
+    animation: starsMove 60s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes starsMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-500px); }
+}
+
+/* RGB gigante rotando */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: conic-gradient(
+        from 0deg,
+        var(--cyan), var(--purple),
+        var(--pink), var(--yellow),
+        var(--blue), var(--cyan)
+    );
+    filter: blur(250px) opacity(0.13);
+    animation: rotateBg 20s linear infinite;
+    z-index: -2;
+}
+
+@keyframes rotateBg { to { transform: rotate(360deg); } }
+
+/* ================= MENU NEÓN ================= */
+nav {
+    width: 100%;
+    padding: 15px 0;
+    text-align: center;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+nav a {
+    font-size: 1.1rem;
+    padding: 10px 25px;
+    margin: 0 10px;
+    display: inline-block;
+    text-decoration: none;
+    color: var(--cyan);
+    border-radius: 8px;
+    transition: .3s;
+    text-shadow: 0 0 8px var(--cyan);
+}
+
+nav a:hover {
+    color: white;
+    box-shadow: 0 0 15px var(--cyan), inset 0 0 10px var(--cyan);
+    background: var(--cyan);
+}
+
+/* ================= HEADER ================= */
+header {
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeDown 1s ease;
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px var(--cyan);
+}
+
+header p {
+    margin-top: 12px;
+    font-size: 1.6rem;
+    color: #fff;
+    opacity: .85;
+    font-weight: 600;
+}
+
+/* ================= CONTENEDOR ================= */
+.container {
+    width: 90%;
+    margin: 0 auto;
+    padding-bottom: 50px;
+}
+
+/* ================= GRID ================= */
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+/* ================= TARJETAS GLASS ================= */
+.activity-card {
+    background: rgba(15, 15, 15, 0.5);
+    backdrop-filter: blur(15px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 18px;
+    padding: 25px;
+    transition: .3s ease;
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+/* eliminar estilo link */
+.activity-card,
+.activity-card * {
+    text-decoration: none !important;
+    color: #fff !important;
+}
+
+/* borde rgb animado */
+.activity-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        var(--cyan), var(--purple),
+        var(--pink), var(--yellow),
+        var(--blue), var(--cyan)
+    );
+    animation: rgbBorder 5s linear infinite;
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+
+@keyframes rgbBorder { to { filter: hue-rotate(360deg); } }
+
+.activity-card:hover {
+    transform: perspective(800px) rotateY(8deg) rotateX(8deg) scale(1.07);
+    box-shadow: 0 0 40px var(--cyan);
+}
+
+/* ================= LUZ QUE SIGUE MOUSE ================= */
+.light {
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(0,255,255,.3), transparent 70%);
+    pointer-events: none;
+    mix-blend-mode: screen;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: 0.1s linear;
+    z-index: -1;
+}
+
+/* ================= PARTICULAS FLOTANDO SIEMPRE ================= */
+.floating {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--cyan);
+    animation: float linear infinite;
+    opacity: .7;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* ================= ANIMACIONES BASE ================= */
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
